@@ -1,0 +1,23 @@
+# 忽略规则
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*~
+
+# 环境与密钥（本仓库不应出现，防手滑）
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+config.local.*
+
+# 日志与临时产物
+*.log
+tmp/
+.tmp/

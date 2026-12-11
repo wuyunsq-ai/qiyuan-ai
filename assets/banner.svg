@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="启元 QIYUAN — 雾韵社区自研大模型">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBF9F4"/>
+      <stop offset="0.55" stop-color="#F4F1EA"/>
+      <stop offset="1" stop-color="#EDE8DC"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#A8322A" stop-opacity="0.15"/>
+      <stop offset="0.55" stop-color="#A8322A" stop-opacity="0.045"/>
+      <stop offset="1" stop-color="#A8322A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#DBD4C6" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#DBD4C6" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <rect x="0.75" y="0.75" width="1198.5" height="398.5" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect x="0" y="0" width="1200" height="400" fill="url(#paper)"/>
+    <circle cx="1010" cy="196" r="300" fill="url(#glow)"/>
+
+    <!-- 右侧：雾线 -->
+    <g stroke="#1C1B18" stroke-opacity="0.06" fill="none" stroke-linecap="round">
+      <path d="M760 92c90-18 150 6 216-4s118-30 190-16"/>
+      <path d="M760 124c86-14 148 10 214 0s122-26 196-12"/>
+      <path d="M780 302c80 16 138-6 198 2s116 24 186 12"/>
+    </g>
+
+    <!-- 右侧：同心弧 -->
+    <g fill="none" stroke="#A8322A" stroke-linecap="round">
+      <circle cx="1000" cy="196" r="54" stroke-opacity="0.26" stroke-width="1.2"/>
+      <circle cx="1000" cy="196" r="92" stroke-opacity="0.15" stroke-width="1.2"/>
+      <circle cx="1000" cy="196" r="132" stroke-opacity="0.085" stroke-width="1.2"/>
+    </g>
+    <!-- 星芒（与站内 AI 图标同源） -->
+    <g transform="translate(1000 196)">
+      <path d="M0 -38 L9 -9 L38 0 L9 9 L0 38 L-9 9 L-38 0 L-9 -9 Z" fill="#A8322A" fill-opacity="0.88"/>
+      <circle cx="0" cy="0" r="5" fill="#FBF9F4"/>
+    </g>
+
+    <!-- 印章 -->
+    <g transform="translate(64 92)">
+      <rect width="60" height="60" rx="7" fill="#A8322A"/>
+      <text x="30" y="27" text-anchor="middle"
+            font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif"
+            font-size="21" font-weight="700" fill="#FBF9F4">启</text>
+      <text x="30" y="52" text-anchor="middle"
+            font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif"
+            font-size="21" font-weight="700" fill="#FBF9F4">元</text>
+    </g>
+
+    <!-- 主标题 -->
+    <text x="146" y="160"
+          font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif"
+          font-size="88" font-weight="600" fill="#1C1B18" letter-spacing="3">启元</text>
+
+    <!-- 字标右侧的英文锁定 -->
+    <line x1="360" y1="96" x2="360" y2="168" stroke="#DBD4C6" stroke-width="1"/>
+    <text x="378" y="124"
+          font-family="'Helvetica Neue',Arial,sans-serif"
+          font-size="19" font-weight="500" fill="#5F5B52" letter-spacing="7">QIYUAN</text>
+    <text x="378" y="152"
+          font-family="'PingFang SC','Microsoft YaHei',-apple-system,sans-serif"
+          font-size="13.5" fill="#9A948A" letter-spacing="2.4">雾韵社区自研</text>
+
+    <!-- 版本徽标 -->
+    <g transform="translate(146 178)">
+      <rect width="88" height="25" rx="12.5" fill="#1C1B18" fill-opacity="0.05"/>
+      <text x="44" y="16.8" text-anchor="middle"
+            font-family="'SF Mono',Menlo,Consolas,monospace"
+            font-size="12.5" fill="#5F5B52" letter-spacing="0.5">v3.8.1</text>
+    </g>
+    <g transform="translate(246 178)">
+      <rect width="106" height="25" rx="12.5" fill="none" stroke="#DBD4C6"/>
+      <text x="53" y="16.8" text-anchor="middle"
+            font-family="'SF Mono',Menlo,Consolas,monospace"
+            font-size="12.5" fill="#9A948A" letter-spacing="0.3">self-hosted</text>
+    </g>
+
+    <!-- 副标题 -->
+    <text x="66" y="258"
+          font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif"
+          font-size="20" fill="#5F5B52" letter-spacing="1">以「跑得通」为验收标准，而不是以「像那么回事」为验收标准。</text>
+
+    <line x1="66" y1="290" x2="600" y2="290" stroke="url(#fade)" stroke-width="1"/>
+
+    <!-- 能力标签 -->
+    <g font-family="'PingFang SC','Microsoft YaHei',-apple-system,sans-serif"
+       font-size="14" fill="#9A948A" letter-spacing="0.8">
+      <text x="66" y="320">流式落库</text>
+      <text x="164" y="320">分层记忆</text>
+      <text x="262" y="320">案例库 RAG</text>
+      <text x="376" y="320">沙盒执行</text>
+      <text x="474" y="320">渲染级校验</text>
+      <text x="588" y="320">注入防护</text>
+    </g>
+    <g fill="#A8322A" fill-opacity="0.5">
+      <circle cx="150" cy="315" r="2"/>
+      <circle cx="248" cy="315" r="2"/>
+      <circle cx="362" cy="315" r="2"/>
+      <circle cx="460" cy="315" r="2"/>
+      <circle cx="574" cy="315" r="2"/>
+    </g>
+
+    <!-- 底注 -->
+    <text x="66" y="364"
+          font-family="'SF Mono',Menlo,Consolas,monospace"
+          font-size="11.5" fill="#B4ADA0" letter-spacing="0.7">wuyunsq.top  ·  chat.wuyunsq.top  ·  api.wuyunsq.top</text>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="398.5" rx="18" fill="none" stroke="#DBD4C6"/>
+</svg>

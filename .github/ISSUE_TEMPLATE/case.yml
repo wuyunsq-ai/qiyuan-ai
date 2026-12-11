@@ -1,0 +1,51 @@
+name: 失败模式样本
+description: 提交一条「这类问题怎么才能答对」的样本，用于案例库
+labels: ["case"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        `verify` 字段是硬要求。没有验证方式的经验进不了案例库——它可能只是另一种错。
+  - type: input
+    id: cat
+    attributes:
+      label: 类别
+      placeholder: 前端生成 / 精确计算 / 多轮上下文 / 格式约束 / 其他
+    validations:
+      required: true
+  - type: textarea
+    id: q
+    attributes:
+      label: 用户原话
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: bad
+    attributes:
+      label: 错误输出
+      description: 贴原始输出，不要概括
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 错在哪
+      description: 是知识错、格式错、还是推理过程中途跑偏
+    validations:
+      required: true
+  - type: textarea
+    id: good
+    attributes:
+      label: 正确输出
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: 怎么验证「正确」是对的
+      description: 跑过什么命令、算过什么、看了哪份文档
+    validations:
+      required: true
