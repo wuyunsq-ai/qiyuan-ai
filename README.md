@@ -141,6 +141,8 @@ qiyuan-ai/
 
 发现安全问题请不要开公开 issue，走 [`docs/SECURITY.md`](docs/SECURITY.md) 里的联系方式。**本仓库不含任何密钥、配置或用户数据。**
 
+联系站长：`761883253@qq.com` · 微信 `lifeztq`
+
 ## 许可
 
 代码与文档以 [MIT](LICENSE) 发布。模型权重与线上服务不在此授权范围内。
