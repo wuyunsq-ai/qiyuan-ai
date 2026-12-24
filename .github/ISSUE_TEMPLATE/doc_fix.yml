@@ -1,0 +1,30 @@
+name: 文档纠错
+description: 文档里的事实、数字、代码或链接有问题
+labels: ["docs"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        安全问题请**不要**在这里提，见 [SECURITY.md](https://github.com/wuyunsq-ai/qiyuan-ai/blob/main/docs/SECURITY.md)。
+  - type: input
+    id: where
+    attributes:
+      label: 位置
+      description: 文件路径 + 小节，或直接贴链接
+      placeholder: docs/EVAL.md#最近一轮结果
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: 哪里不对
+      description: 原文写的是什么，实际应该是什么
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 依据
+      description: 怎么确认的？命令输出、文档链接、复现步骤都可以
+    validations:
+      required: true
