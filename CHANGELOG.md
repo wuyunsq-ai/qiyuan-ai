@@ -52,7 +52,7 @@
 
 ### 题库与长链路评测（2026-12-24 ~ 25）
 - **SWE Agent v2 评测闭环**（`_work/bench/swe_agent_v2.py`）：直连网关 max 档，补丁铺到真实仓库文件 `git apply --recount` / `patch -p1` 真应用 + `py_compile` 校验，失败把 hunk 附近原文回灌重写（最多 3 轮）。30 题：diff 28/30、文件命中 17/30、一致 14/30、可应用且语法通过 14/30、多轮重写 25 题、732s（v1 走 web 链路仅 7/5/5/0）。
-- **题库表 `ai_exam` 上线注入**（`inc/ai_rag.php` `ai_exam_block()` + `inc/ai.php`）：`kind` 分 m 选择题 / o 开放题带向量 / x 开放题仅精确；命中后把标准答案与解析要点注入 system prompt 末尾，带紧急开关。现有 22,503 条：CMMLU 11,746、GAOKAO 1,729、站长 21 题、LLM-EXAM 5、AIME 90、AMC 83、NuminaMath-1.5 5,171、NuminaMath-CoT 58、CMATH 600、Math23K 3,000。
+- **题库表 `ai_exam` 上线注入**（`inc/ai_rag.php` `ai_exam_block()` + `inc/ai.php`）：`kind` 分 m 选择题 / o 开放题带向量 / x 开放题仅精确；命中后把标准答案与解析要点注入 system prompt 末尾，带紧急开关。现有 25,516 条：CMMLU 11,746、GAOKAO 1,729、站长 21 题、LLM-EXAM 5、AIME 90、AMC 83、NuminaMath-1.5 5,171、NuminaMath-CoT 2,858、CMATH 600、Math23K 3,000、高考数学解答题 213（新增 `kind=s`，`a` / `want` 扩为 TEXT，注入完整解答 800 字 + 解析 400 字）。
 - **代码竞赛题库 `ai_code`**（`ai_code_block()`）：4,902 条 Codeforces / CodeContests，含 2,842 条 editorial 与 165 条参考代码；按原题全文、题号、标题（带题解类词）命中后注入思路与参考代码，带紧急开关。
 - 实测：21 题 max 档基线 10/21，入库后线上 01 题 19→17、20 题 0xD508→0xFC18；高考生物原题 3.4s 答对 D；AIME 原题命中 116；`CF2063A 这题怎么做？` 线上 18.4s 答对。
 - 命中稳健性：`ai_exam_norm()` 统一 LaTeX / Unicode 等价排版（重算 3,365 条 qnorm，9/9 等价用例判同）；`ai_query_variants()` 兼容「请解答下面这道题：」「题目：」等引导语与换行贴题（5/5 命中，无关消息不误触）。
