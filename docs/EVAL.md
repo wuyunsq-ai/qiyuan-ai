@@ -170,7 +170,7 @@ python3 eval_run.py eval_set.json out.jsonl --delay=0.3 --repeat=3
 ## 题库训练与命中注入（2026-12-24 ~ 25）
 
 - 题库表 `ai_exam`（`kind`: m 选择题 / o 开放题带向量 / x 开放题仅精确原题 / s 解答题带完整解答）：归一化原题 md5 精确匹配；`o` 类再做向量检索（cos ≥ 0.86 且 cos ≥ 0.90 或 bigram Dice ≥ 0.55）；选择题只认原题，避免同主题串答案。命中后把标准答案与解析要点作为硬约束注入 system prompt 末尾（`ai_exam_block()`，带紧急开关）。
-- 当前规模 **25,516 条**：
+- 当前规模 **36,705 条**：
 
 | 来源 | 条数 | 类型 | 说明 |
 |---|---|---|---|
@@ -181,14 +181,14 @@ python3 eval_run.py eval_set.json out.jsonl --delay=0.3 --repeat=3
 | AIME | 90 | o | 带解析，向量近似 |
 | AMC | 83 | o | 带答案，向量近似 |
 | NuminaMath-1.5 | 5,171 | x | olympiads / olympiads_ref / aops_forum / amc_aime / metamath / cn_k12 / orca_math / cn_contest / inequalities / number_theory |
-| NuminaMath-CoT | 2,858 | x | train 分片抽样（olympiads / aops_forum / amc_aime / math / gsm8k / orca_math / synthetic_amc 等） |
+| NuminaMath-CoT | 14,047 | x | train 5 个分片全量抽样（每分片每来源 350 条；olympiads / aops_forum / amc_aime / math / gsm8k / orca_math / synthetic_amc / cn_k12） |
 | CMATH | 600 | x | 中文数学 |
 | Math23K | 3,000 | x | 中文应用题 |
 | 高考数学解答题 | 213 | s | 2010–2022 文/理解答题，带完整解答与解析（`a` / `want` 扩为 TEXT，注入 800 字解答 + 400 字解析） |
 
 - 21 题直连网关 max 档基线 10/21；入库后线上复测：01 题 19→17、20 题 0xD508→0xFC18；高考生物原题 3.4s 答对 D；AIME 原题命中 116。
 - 代码竞赛题库 `ai_code` **4,902 条**（Codeforces 4,783 + CodeContests 补充 119，含 2,842 条 editorial 思路、165 条参考代码）。命中方式：原题全文归一化 / 题号（`CF2063A`、`2063/A`、`Codeforces 2063 A`）/ 标题（需带题解类词，避免日常词误触）；命中后注入思路与参考代码（`ai_code_block()`，带紧急开关）。
-- 端到端：`CF2063A 这题怎么做？` 线上 18.4s 答出「最小互素段长度最多 2，唯一单点段 [1,1]」；精确原题查询 6ms，未命中向量扫描约 90ms；高考数学解答题（2010 理 17 题）线上 9.5s 答对通项 `a_n = 2^{2n-1}`。
+- 端到端：`CF2063A 这题怎么做？` 线上 18.4s 答出「最小互素段长度最多 2，唯一单点段 [1,1]」；精确原题查询 6ms，未命中向量扫描约 90ms；高考数学解答题（2010 理 17 题）线上 9.5s 答对通项 `a_n = 2^{2n-1}`；NuminaMath-CoT 中文应用题（咖啡购买方案）线上 16.3s 答对「4种购买方案」。
 - **排版归一化**（`ai_exam_norm()`）：统一 `$ / $$$`、`\le / \leq / \leqslant / ≤`、`\dfrac / \tfrac / \frac`、`\sqrt / √`、`\cdot / \times / × / ·`、`\left \right` 等排版控制词，减号与希腊字母统一；升级后重算 3,365 条 qnorm，9 组等价排版用例全部判同，AIME / NuminaMath / CMATH 原文改写排版后仍精确命中。
 - **引导语兼容**（`ai_query_variants()`）：整段消息前带「请解答下面这道题：」「题目：」「这道题怎么做？」等引导语或先寒暄再换行贴题时，按前缀剥离 / 按行切分 / 冒号切分生成多个候选做精确哈希；5 组带前缀用例全部命中，无关消息（自拟题、写诗）不误触。
 - **自动抽取答案的复核措辞**：实测发现 NuminaMath-1.5 存在标注错误的样本（2015 渐近线那题数据集标 `\frac{\pi}{4}`，模型独立推导出正确的 `\pi/3` 并覆盖了注入答案），因此 `nm15` / `nmcot` 两类改用「参考答案 + 若复核矛盾以推导为准」，CMMLU / 高考 / AIME / AMC / 21 题等人工核对过的来源仍用「标准答案为准」。
